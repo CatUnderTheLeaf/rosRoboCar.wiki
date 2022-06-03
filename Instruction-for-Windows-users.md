@@ -50,3 +50,4 @@ sudo apt install ros-$ROS_DISTRO-image-view
 ros2 run image_view image_view --ros-args --remap image:=/vehicle/camera
 ```
 Webots simulator is still slow, maybe because of OpenGL and NVIDIA writes that "Applications relying on OpenGL will not work". I will deal with it later.
+Maybe some information from [Webots](https://www.cyberbotics.com/doc/guide/verifying-your-graphics-driver-installation) will help.
