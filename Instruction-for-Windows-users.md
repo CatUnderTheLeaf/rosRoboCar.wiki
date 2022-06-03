@@ -42,7 +42,7 @@ sudo dpkg -i cuda-repo-wsl-ubuntu-11-7-local_11.7.0-1_amd64.deb
 sudo apt-get update
 sudo apt-get -y install cuda
 ```
-It takes 1-2 hours to install all you need, including Webots simulator and all packages you need.
+It takes 1-2 hours to install all you need, including Webots simulator and all other packages.
 
 No problems with image_view, you just need to install and run it
 ```
