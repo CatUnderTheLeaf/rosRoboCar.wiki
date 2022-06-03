@@ -46,7 +46,7 @@ It takes 1-2 hours to install all you need, including Webots simulator and all p
 
 No problems with image_view, you just need to install and run it
 ```
-sudo apt install ros-galactic-image-view # or what distribution you have
+sudo apt install ros-$ROS_DISTRO-image-view # or what distribution you have
 ros2 run image_view image_view --ros-args --remap image:=/vehicle/camera
 ```
 Webots simulator is still slow, maybe because of OpenGL and NVIDIA writes that "Applications relying on OpenGL will not work". I will deal with it later.
