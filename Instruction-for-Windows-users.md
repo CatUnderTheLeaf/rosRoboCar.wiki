@@ -17,14 +17,9 @@ For two days I struggled with building just an ordinary `image_view` package, wh
    * [AMD GPU driver for WSL](https://www.amd.com/en/support/kb/release-notes/rn-rad-win-wsl-support)
    * [NVIDIA GPU driver for WSL](https://developer.nvidia.com/cuda/wsl)
 3. Install WSL
-```
-# open Powershell
-wsl --install -d Ubuntu
-# Once your machine has finished rebooting, 
-# installation will continue and you will be asked 
-# to enter a username and password. 
-# This will be your Linux credential for the Ubuntu distribution.
-```
+
+Open `Microsoft Store` and install Ubuntu 22.04, because `tf2_geometry_msgs`, which I need, were finally imported from ROS1 only in ROS2 Humble Hawksbill, which binary packages are only in Ubuntu Linux - Jammy Jellyfish (22.04).
+
 4. Update and test
 ```
 sudo apt update
@@ -42,12 +37,10 @@ sudo dpkg -i cuda-repo-wsl-ubuntu-11-7-local_11.7.0-1_amd64.deb
 sudo apt-get update
 sudo apt-get -y install cuda
 ```
-It takes 1-2 hours to install all you need, including Webots simulator and all other packages.
+It takes 1-2 hours to install all you need.
 
 No problems with image_view, you just need to install and run it
 ```
-sudo apt install ros-$ROS_DISTRO-image-view
+sudo apt install ros-humble-image-view
 ros2 run image_view image_view --ros-args --remap image:=/vehicle/camera
 ```
-Webots simulator is still slow, maybe because of OpenGL and NVIDIA writes that "Applications relying on OpenGL will not work". I will deal with it later.
-Maybe some information from [Webots](https://www.cyberbotics.com/doc/guide/verifying-your-graphics-driver-installation) will help.
