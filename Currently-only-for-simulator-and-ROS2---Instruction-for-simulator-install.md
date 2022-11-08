@@ -2,7 +2,7 @@ Robocar uses ROS2 Humble Hawksbill and Gazebo 11.
 
 ### Installation
 
-> Windows users read first [Instruction for Windows users](https://github.com/CatUnderTheLeaf/rosRoboCar/wiki/Instruction-for-Windows-users) and then continue
+> Windows users read first [Instruction for Windows users](https://github.com/CatUnderTheLeaf/rosRoboCar/wiki/Currently-only-for-simulator-and-ROS2---Instruction-for-Windows-users) and then continue
 
 Install [Gazebo](https://classic.gazebosim.org/download) (download compatible with ROS2 Humble version 11). Install `gazebo_ros_pkgs` if not installed:
 
