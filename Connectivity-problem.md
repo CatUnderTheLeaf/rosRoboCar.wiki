@@ -15,7 +15,7 @@ network={
 
 * on your PC go to terminal and run `donkey findcar` command, if you have windows or wsl install [nmap](https://nmap.org/download.html#windows) and run `nmap -sn <YOUR_IP>/24` command, it will list all hosts in the network that are up. IP above "(Raspberry Pi Foundation)" is your car's IP.
 
-### If there is error "ssh: connect to host <CAR_IP> port 22: Connection refused"
+### If there is error `ssh: connect to host <CAR_IP> port 22: Connection refused`
 
 It means that somehow OpenBSD Secure Shell server stopped working, e.g. after changes in `/etc/ssh/sshd_config` file.
 
@@ -35,3 +35,10 @@ Unfortunately placing a dummy `ssh` file in the `boot` partition on the SD card 
   * If it fails run `systemctl status ssh.service` to see what is the error.
 
   * In my case OpenBSD Secure Shell server failed to run. Before error message has appeared I edited `/etc/ssh/sshd_config` file. It was a huge mistake. So I deleted all my faulty inputs and again ran `sudo systemctl start ssh`. It started and in `systemctl status ssh.service` printed that server is active 
+
+### `client_loop: send disconnect: Broken pipe`
+
+adding the following line at the end of `/etc/ssh/sshd_config`
+```
+IPQoS cs0 cs0
+```
