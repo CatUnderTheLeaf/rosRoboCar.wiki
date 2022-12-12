@@ -57,6 +57,8 @@ net.inet.tcp.always_keepalive = 1 (must be 1 always)
 
 5. Try [mosh](https://mosh.org/) instead of ssh. Requires a large range of UDP ports to be opened on the firewall.
 
+6. Try [tmux](https://github.com/tmux/tmux/wiki)
+
 Restart with `sudo systemctl reload sshd.service`
 
 Additional resources: [one](https://www.cyberciti.biz/tips/open-ssh-server-connection-drops-out-after-few-or-n-minutes-of-inactivity.html)
