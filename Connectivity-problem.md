@@ -59,6 +59,17 @@ net.inet.tcp.always_keepalive = 1 (must be 1 always)
 
 6. Try [tmux](https://github.com/tmux/tmux/wiki)
 
+7. Motivation:
+TCPKeepAlive no means "do not send keepalive messages to the server". When the opposite, TCPKeepAlive yes, is set, then the client sends keepalive messages to the server and requires a response in order to maintain its end of the connection. This will detect if the server goes down, reboots, etc. The trouble with this is that if the connection between the client and server is broken for a brief period of time (due to flaky a network connection), this will cause the keepalive messages to fail, and the client will end the connection with "broken pipe".
+Setting TCPKeepAlive no tells the client to just assume the connection is still good until proven otherwise by a user request, meaning that temporary connection breakages while your ssh term is sitting idle in the background won't kill the connection. 
+I solved the same problem by editing the file `~/.ssh/config` to have:
+```
+Host *
+ServerAliveInterval 20
+TCPKeepAlive no
+```
+
+
 Restart with `sudo systemctl reload sshd.service`
 
 Additional resources: [one](https://www.cyberciti.biz/tips/open-ssh-server-connection-drops-out-after-few-or-n-minutes-of-inactivity.html), [two](https://unix.stackexchange.com/questions/8118/how-to-find-what-other-machines-are-connected-to-the-local-network)
