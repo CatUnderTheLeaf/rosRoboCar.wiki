@@ -40,11 +40,11 @@ Unfortunately placing a dummy `ssh` file in the `boot` partition on the SD card 
 
 ### `client_loop: send disconnect: Broken pipe`
 
-Edit `~/.ssh/config`, the client config, for the computer you're connecting from. Or `/etc/ssh/sshd_config`, on the remote server you're connecting to. Try adding some of these lines:
+`~/.ssh/config`, the client config, for the computer you're connecting from. `/etc/ssh/sshd_config`, on the remote server you're connecting to. 
 
 1. `TCPKeepAlive yes` in `/etc/ssh/sshd_config`
 
-2. `IPQoS cs0 cs0`
+2. `IPQoS cs0 cs0` in `/etc/ssh/sshd_config`???
 
 3.  `ClientAliveInterval 60` in `/etc/ssh/sshd_config` or `ServerAliveInterval 60` in `~/.ssh/config`.
 
@@ -54,6 +54,8 @@ net.inet.tcp.keepidle = 10000
 net.inet.tcp.keepintvl = 10000
 net.inet.tcp.always_keepalive = 1 (must be 1 always)
 ```
+
+5. Try [mosh](https://mosh.org/) instead of ssh. Requires a large range of UDP ports to be opened on the firewall.
 
 Restart with `sudo systemctl reload sshd.service`
 
