@@ -61,4 +61,4 @@ net.inet.tcp.always_keepalive = 1 (must be 1 always)
 
 Restart with `sudo systemctl reload sshd.service`
 
-Additional resources: [one](https://www.cyberciti.biz/tips/open-ssh-server-connection-drops-out-after-few-or-n-minutes-of-inactivity.html)
+Additional resources: [one](https://www.cyberciti.biz/tips/open-ssh-server-connection-drops-out-after-few-or-n-minutes-of-inactivity.html), [two](https://unix.stackexchange.com/questions/8118/how-to-find-what-other-machines-are-connected-to-the-local-network)
