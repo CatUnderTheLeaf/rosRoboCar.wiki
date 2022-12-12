@@ -15,6 +15,8 @@ network={
 
 * on your PC go to terminal and run `donkey findcar` command, if you have windows or wsl install [nmap](https://nmap.org/download.html#windows) and run `nmap -sn <YOUR_IP>/24` command, it will list all hosts in the network that are up. IP above "(Raspberry Pi Foundation)" is your car's IP.
 
+* Useful command to list all ip-addresses on the network. `arp -a` in PowerShell or `arp-scan -I wifi0 -l` in terminal.
+
 ### If there is error `ssh: connect to host <CAR_IP> port 22: Connection refused`
 
 It means that somehow OpenBSD Secure Shell server stopped working, e.g. after changes in `/etc/ssh/sshd_config` file.
@@ -38,7 +40,19 @@ Unfortunately placing a dummy `ssh` file in the `boot` partition on the SD card 
 
 ### `client_loop: send disconnect: Broken pipe`
 
-adding the following line at the end of `/etc/ssh/sshd_config`
+Edit `~/.ssh/config`, the client config, for the computer you're connecting from. Or `/etc/ssh/sshd_config`, on the remote server you're connecting to. Try adding some of these lines:
+
+1. `TCPKeepAlive yes` in `/etc/ssh/sshd_config`
+
+2. `IPQoS cs0 cs0`
+
+3.  `ClientAliveInterval 60` in `/etc/ssh/sshd_config` or `ServerAliveInterval 60` in `~/.ssh/config`.
+
+4. add in `/etc/sysctl.conf`
 ```
-IPQoS cs0 cs0
+net.inet.tcp.keepidle = 10000
+net.inet.tcp.keepintvl = 10000
+net.inet.tcp.always_keepalive = 1 (must be 1 always)
 ```
+
+Additional resources: [one](https://www.cyberciti.biz/tips/open-ssh-server-connection-drops-out-after-few-or-n-minutes-of-inactivity.html)
