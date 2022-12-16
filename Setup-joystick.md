@@ -11,3 +11,7 @@
    - modify `myconfig.py` to set `CONTROLLER_TYPE="custom"` to use your `my_joystick.py` controller
 
    - run your car with `python3 manage.py drive --js` command
+
+### Keyboard control
+
+1. Install `ros-noetic-teleop-twist-keyboard`
