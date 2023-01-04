@@ -4,7 +4,7 @@
 
 2. Launch donkeycar on the car
 ```
-roslaunch donkeycar donkey.launch simulation:=0
+roslaunch donkeycar teleop.launch
 ```
 
 3. On PC go to the folder `robocar_ws/src/path_from_image/bagfiles/` and record messages
