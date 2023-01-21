@@ -26,3 +26,13 @@ sudo apt upgrade
 sudo apt install x11-apps -y # install for test purposes simple apps
 xcalc # if it has some issues with display, set $DISPLAY=:0 and reload WSL
 ```
+
+## Install ROS Noetic on Windows
+
+In order to use Tensorflow with GPU in ROS I had to install ROS also on Windows, because it cannot be installed on WSL1:(
+
+1. Install [ROS Noetic](http://wiki.ros.org/action/fullsearch/Installation/Windows)
+
+2. Install [Ninja](https://ninja-build.org/) and add its installation folder to the `PATH`
+
+3. 
