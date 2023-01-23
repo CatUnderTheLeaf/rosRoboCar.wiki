@@ -35,4 +35,10 @@ In order to use Tensorflow with GPU in ROS I had to install ROS also on Windows,
 
 2. Install [Ninja](https://ninja-build.org/) and add its installation folder to the `PATH`
 
-3. 
+3. Install [GeForce Nvidia driver](https://www.nvidia.com/Download/index.aspx)
+
+4. Install [CUDA Toolkit 10.1](https://developer.nvidia.com/cuda-10.1-download-archive-base) 
+
+5. Install [CuDNN](https://developer.nvidia.com/rdp/cudnn-archive). Unzip to a suitable location and copy files to corresponding folders in `C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v10.1` Check with `python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"`
+
+6. Install Tensorflow 2.2 with `pip install tensorflow==2.2` [Dependancies](https://www.tensorflow.org/install/source_windows#tested_build_configurations)Previously I had installed Tensorflow 2.11, but unfortunately GPU acceleration is not supported in Windows, only if WSL2 is used, but unfortunately I need to use WSL1, so it is not my choice. Tensorflow 2.2 is installed on DonkeyCar, so it is good choice to install same version and train model in it. 
