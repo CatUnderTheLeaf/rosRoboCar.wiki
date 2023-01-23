@@ -99,6 +99,7 @@ Non-trainable params: 181,693
 
 
 ### With GPU
+Epoch 1/10
 120/119 [==============================] - 67s 560ms/step - loss: 0.0078 - val_loss: 0.0058
 Epoch 2/10
 120/119 [==============================] - 62s 520ms/step - loss: 0.0053 - val_loss: 0.0048
