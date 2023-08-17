@@ -1,3 +1,11 @@
+The problem is that Windows does some funny things with routing network packets to its internal WSL 2 system, which messes up ROS 2. ROS 2 uses a type of networking called UDP (User Datagram Protocol), which lets ROS have a much more reliable network connection. This is important because when your operating a robot, some data simply should not get dropped, like the location of an obstacle. Whereas in the normal internet, if your video misses a frame, its annoying, but not going to crash anything.
+
+By blocking UDP packets reaching WSL 2, Windows 11 prevents anyone using WSL 2 and ROS 2 from communicating with a ROS 2 robot on another computer. Which is highly frustrating!
+
+The work-around I've found is in a tiny open source app called DDS router. It works basically like a networking wormhole, letting UDP packets in my WSL 2 system get warped into the network of my external robot.
+
+
+
 This is just a copy of an Medium [article](https://robofoundry.medium.com/how-to-setup-ros2-fast-dds-discovery-server-3843c3a4adec).
 
 If you have worked with ROS2 enough and tried to run your ROS2 nodes across multiple machines, like your host computer and a robot computer like Raspberry Pi or Jetson, you most likely ran across issues like [this](https://answers.ros.org/question/370595/ros2-foxy-nodes-cant-communicate-through-docker-container-border/), where you are running the nodes on one machine but the nodes and topics are not being recognized on the other machine, even though both the machines are on the same Wi-Fi network.
