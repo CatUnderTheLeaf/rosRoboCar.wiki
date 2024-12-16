@@ -55,4 +55,14 @@ If you currently have the 2GB version, you can run all your code on a car. But i
 * on one machine 'ros2 run demo_nodes_cpp talker', on another 'ros2 run demo_nodes_py listener'
 * if there is no communication between machines then read [this](https://github.com/CatUnderTheLeaf/rosRoboCar/wiki/Currently-only-for-simulator-and-ROS2---Instruction-how-to-setup-ROS2-Fast-DDS-Discovery-Server) article.
 
+> maybe this was a problem with camera detection when I tried to install Ubuntu on Raspberry
+```# Thi> > s enables the extended features such as the camera.
+start_x=1
+
+# This needs to be at least 128M for the camera processing, if it's bigger you can just leave it as is.
+gpu_mem=128
+
+# You need to commment/remove the existing camera_auto_detect line since this causes issues with OpenCV/V4L2 capture.
+#camera_auto_detect=1
+```
 To be continued...
